@@ -1,0 +1,559 @@
+/* Custom Styles & Animation Classes */
+body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+    cursor: none;
+    /* Hide default cursor for custom one */
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff0000;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Scroll Animations (Repeatable) */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Image Hover Zoom */
+.img-zoom-container {
+    overflow: hidden;
+}
+
+.img-zoom-container img {
+    transition: transform 0.5s ease;
+}
+
+.img-zoom-container:hover img {
+    transform: scale(1.1);
+}
+
+/* Text Stroke Effect */
+.text-stroke {
+    -webkit-text-stroke: 1px #ffffff;
+    color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff0000;
+}
+
+/* Hide menu on mobile by default */
+#mobile-menu {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+}
+
+#mobile-menu.open {
+    transform: translateX(0);
+}
+
+/* Hero Specific Animations */
+.hero-anim-slide-down {
+    opacity: 0;
+    transform: translateY(-100px);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-anim-slide-down.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-anim-zoom-in {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+    /* Delayed slightly */
+}
+
+.hero-anim-zoom-in.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hero-anim-slide-right {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+    /* Delayed more */
+}
+
+.hero-anim-slide-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.hero-anim-slide-left {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+    /* Delayed more */
+}
+
+.hero-anim-slide-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* About Section Specific Animations */
+.about-anim-drop {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.about-anim-drop.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-anim-slide-right {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+    /* Delayed */
+}
+
+.about-anim-slide-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.about-anim-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.3s;
+}
+
+.about-anim-fade-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-anim-pop {
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s;
+    /* Bouncy pop */
+}
+
+.about-anim-pop.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.about-anim-pop.delay-pop {
+    transition-delay: 0.7s;
+}
+
+/* Second number pops later */
+
+.about-anim-stretch {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: all 0.6s ease-out 0.6s;
+}
+
+.about-anim-stretch.active {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+.about-anim-border {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+    transition: all 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+}
+
+.about-anim-border.active {
+    opacity: 1;
+    transform: translate(16px, 16px) scale(1);
+    /* Pushes to the bottom right */
+}
+
+.about-anim-img {
+    opacity: 0;
+    transform: translateX(60px) scale(0.9);
+    filter: blur(10px);
+    /* Unblurs on scroll */
+    transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.about-anim-img.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+}
+
+/* Services Section Specific Animations */
+.service-anim-drop {
+    opacity: 0;
+    transform: translateY(-30px);
+    letter-spacing: 0;
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.service-anim-drop.active {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.2em;
+    /* Expands while dropping */
+}
+
+.service-anim-slide-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.service-anim-slide-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Entrances */
+.service-anim-card-left {
+    opacity: 0;
+    transform: translateX(-100px) rotate(-5deg);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.service-anim-card-left.active {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+}
+
+.service-anim-card-zoom {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.service-anim-card-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.service-anim-card-right {
+    opacity: 0;
+    transform: translateX(100px) rotate(5deg);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.service-anim-card-right.active {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+}
+
+/* Card Stagger Delays */
+.s-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.s-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.s-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.s-delay-4 {
+    transition-delay: 0.4s;
+}
+
+.s-delay-5 {
+    transition-delay: 0.5s;
+}
+
+.s-delay-6 {
+    transition-delay: 0.6s;
+}
+
+/* Icon Pop/Spin Effect */
+.service-anim-icon-pop {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Trigger icon animation when parent card is active */
+.active .service-anim-icon-pop {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    transition-delay: 0.5s;
+    /* Wait for card to appear first */
+}
+
+/* Hairstyles Section Specific Animations */
+.style-anim-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.style-anim-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.style-anim-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.style-anim-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.style-anim-zoom {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: grayscale(100%);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy zoom */
+}
+
+.style-anim-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: grayscale(0%);
+}
+
+.style-anim-up {
+    opacity: 0;
+    transform: translateY(80px);
+    filter: grayscale(100%);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.style-anim-up.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: grayscale(0%);
+}
+
+/* Stagger Delays for Images */
+.style-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.style-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.style-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.style-delay-4 {
+    transition-delay: 0.4s;
+}
+
+.style-delay-5 {
+    transition-delay: 0.5s;
+}
+
+.style-delay-6 {
+    transition-delay: 0.6s;
+}
+
+/* Barber Section Specific Animations */
+.barber-anim-drop {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.barber-anim-drop.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.barber-anim-slide-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.barber-anim-slide-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Barber Card Entrances */
+.barber-anim-card-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.barber-anim-card-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.barber-anim-card-zoom {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.barber-anim-card-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.barber-anim-card-flip {
+    opacity: 0;
+    transform: perspective(600px) rotateY(90deg);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.barber-anim-card-flip.active {
+    opacity: 1;
+    transform: perspective(600px) rotateY(0deg);
+}
+
+.barber-anim-card-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.barber-anim-card-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Barber Stagger Delays */
+.b-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.b-delay-2 {
+    transition-delay: 0.25s;
+}
+
+.b-delay-3 {
+    transition-delay: 0.4s;
+}
+
+.b-delay-4 {
+    transition-delay: 0.55s;
+}
+
+/* Testimonials Specific Animations */
+.testi-anim-icon {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-20deg);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.testi-anim-icon.active {
+    opacity: 0.5;
+    transform: translateY(0) rotate(0deg);
+}
+
+.testi-anim-zoom {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.testi-anim-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.testi-anim-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+}
+
+.testi-anim-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Dot Indicator Styles */
+.testi-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #333;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testi-dot.active-dot {
+    background-color: #ff0000;
+    transform: scale(1.5);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
